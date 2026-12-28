@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HomeRent | Verified Apartments & Family Homes</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: #0b1630;
+      color: #ffffff;
+      display: flex;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 760px;
+      background-color: #0f1d3d;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid #243b6b;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 16px 24px;
+      background-color: #0b1630;
+      border-bottom: 1px solid #1e3361;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.3px;
+      color: #ffffff;
+    }
+
+    .logo span.accent {
+      color: #ffd447;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background-color: #ffd447;
+      color: #0b1630;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+    }
+
+    .header-tagline {
+      font-size: 12px;
+      color: #94a3b8;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .profile-icon {
+      width: 36px;
+      height: 36px;
+      background-color: #1b2f59;
+      color: #ffd447;
+      border: 1px solid #2e4b86;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      width: 100%;
+      height: 240px;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .hero img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(11, 22, 48, 0.15) 0%, rgba(11, 22, 48, 0.85) 100%);
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+    }
+
+    .hero-overlay h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 6px;
+      color: #ffffff;
+    }
+
+    .hero-overlay p {
+      font-size: 14px;
+      color: #e2e8f0;
+      max-width: 520px;
+      line-height: 1.5;
+    }
+
+    /* Search Bar */
+    .search-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px;
+      background-color: #16264d;
+      margin: 18px 18px 14px;
+      border-radius: 14px;
+      border: 1px solid #243b6b;
+      align-items: center;
+    }
+
+    .search-bar select {
+      flex: 1;
+      min-width: 150px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 600;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .search-btn {
+      padding: 12px 24px;
+      border-radius: 10px;
+      border: none;
+      background-color: #ffd447;
+      color: #0b1630;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+      cursor: pointer;
+      transition: transform 0.15s, background-color 0.2s;
+    }
+
+    .search-btn:hover {
+      background-color: #ffc91f;
+      transform: translateY(-1px);
+    }
+
+    .section-heading {
+      padding: 4px 20px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+    }
+
+    .section-heading h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .section-heading span {
+      font-size: 12px;
+      color: #94a3b8;
+    }
+
+    /* Property Grid */
+    .property-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+      padding: 0 18px 18px;
+    }
+
+    .card {
+      background-color: #ffffff;
+      color: #0f172a;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+    }
+
+    .card-img-wrap {
+      position: relative;
+      height: 155px;
+    }
+
+    .card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: #dcfce7;
+      color: #166534;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 20px;
+    }
+
+    .badge.booked {
+      background-color: #dbeafe;
+      color: #1e40af;
+    }
+
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .card-subtitle {
+      font-size: 12px;
+      color: #64748b;
+      margin-bottom: 4px;
+    }
+
+    .card-meta {
+      display: flex;
+      gap: 12px;
+      font-size: 12px;
+      color: #334155;
+      font-weight: 600;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .card-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 6px;
+    }
+
+    .price {
+      font-size: 17px;
+      font-weight: 800;
+      color: #0b1630;
+    }
+
+    .price span {
+      font-size: 12px;
+      font-weight: 500;
+      color: #64748b;
+    }
+
+    .book-btn {
+      background-color: #ffd447;
+      color: #0b1630;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .book-btn:hover {
+      background-color: #ffc91f;
+    }
+
+    .book-btn.selected {
+      background-color: #16a34a;
+      color: #ffffff;
+    }
+
+    /* Bottom Panels */
+    .bottom-section {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 16px;
+      padding: 0 18px 22px;
+    }
+
+    .panel {
+      background-color: #16264d;
+      border-radius: 16px;
+      padding: 18px;
+      border: 1px solid #2a437a;
+    }
+
+    .panel h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #ffd447;
+    }
+
+    .panel-note {
+      font-size: 12px;
+      color: #94a3b8;
+      margin-bottom: 14px;
+    }
+
+    .form-row {
+      display: flex;
+      flex-direction: column;
+      margin-bottom: 10px;
+      gap: 4px;
+    }
+
+    .form-row label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #cbd5e1;
+    }
+
+    .form-row input {
+      padding: 9px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .submit-btn {
+      width: 100%;
+      margin-top: 8px;
+      padding: 12px;
+      background-color: #ffd447;
+      color: #0b1630;
+      border: none;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .submit-btn:hover {
+      background-color: #ffc91f;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 10px;
+      color: #e2e8f0;
+    }
+
+    .summary-divider {
+      height: 1px;
+      background-color: #2f4b86;
+      margin: 12px 0;
+    }
+
+    .summary-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffd447;
+    }
+
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 28px;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      .property-grid,
+      .bottom-section {
+        grid-template-columns: 1fr;
+      }
+
+      .header-tagline {
+        display: none;
+      }
+
+      .hero-overlay h1 {
+        font-size: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo">
+        <div class="logo-icon">🏠</div>
+        <span>Home<span class="accent">Rent</span></span>
+      </div>
+      <div class="header-tagline">Trusted Rentals Across Germany</div>
+      <div class="profile-icon" title="Tenant Portal">👤</div>
+    </header>
+
+    <!-- Hero Image -->
+    <div class="hero">
+      <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1200&q=80" alt="Modern Residential Building">
+      <div class="hero-overlay">
+        <h1>Find a Home That Fits Your Life</h1>
+        <p>Handpicked, move-in ready apartments and family homes with transparent monthly pricing and zero hidden fees.</p>
+      </div>
+    </div>
+
+    <!-- Search Bar -->
+    <form class="search-bar" id="searchForm">
+      <select id="locationFilter">
+        <option value="All">📍 All Cities</option>
+        <option value="Berlin">Berlin</option>
+        <option value="Munich">Munich</option>
+        <option value="Hamburg">Hamburg</option>
+        <option value="Cologne">Cologne</option>
+      </select>
+
+      <select id="bedroomsFilter">
+        <option value="All">🛏 Any Bedrooms</option>
+        <option value="1">1 Bedroom</option>
+        <option value="2">2 Bedrooms</option>
+        <option value="3">3 Bedrooms</option>
+        <option value="4">4 Bedrooms</option>
+      </select>
+
+      <button type="submit" class="search-btn">Search Homes</button>
+    </form>
+
+    <div class="section-heading">
+      <h2>Featured Listings</h2>
+      <span id="resultsCount">Showing 4 verified properties</span>
+    </div>
+
+    <!-- Properties List -->
+    <div class="property-grid" id="propertyList"></div>
+
+    <!-- Bottom Application & Summary Section -->
+    <div class="bottom-section">
+      <div class="panel">
+        <h3>Rental Application</h3>
+        <p class="panel-note">Reserve your shortlist in under 60 seconds.</p>
+        <form id="applicationForm">
+          <div class="form-row">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" placeholder="e.g. Sarah Ahmed" required />
+          </div>
+          <div class="form-row">
+            <label for="email">Email Address</label>
+            <input type="email" id="email" placeholder="sarah@example.com" required />
+          </div>
+          <div class="form-row">
+            <label for="moveIn">Preferred Move-In Date</label>
+            <input type="date" id="moveIn" value="2026-01-15" required />
+          </div>
+          <button type="submit" class="submit-btn">Submit Application</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h3>Cost Summary</h3>
+        <p class="panel-note" id="summaryNote">Estimated move-in total for listed homes.</p>
+        <div class="summary-row">
+          <span>Selected Properties</span>
+          <strong id="summaryCount">0</strong>
+        </div>
+        <div class="summary-row">
+          <span>Monthly Rent</span>
+          <strong id="summaryRent">€0</strong>
+        </div>
+        <div class="summary-row">
+          <span>Security Deposit (1 Month)</span>
+          <strong id="summaryDeposit">€0</strong>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-total">
+          <span>Total Due</span>
+          <span id="summaryTotal">€0</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const properties = [
+      {
+        id: 1,
+        title: "Modern Mitte Loft",
+        subtitle: "Bright open-plan living near transit",
+        location: "Berlin",
+        bedrooms: 2,
+        bathrooms: 1,
+        price: 1200,
+        status: "Available",
+        image: "https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 2,
+        title: "Bavaria Garden Villa",
+        subtitle: "Spacious family home with private yard",
+        location: "Munich",
+        bedrooms: 4,
+        bathrooms: 2,
+        price: 2500,
+        status: "Available",
+        image: "https://images.unsplash.com/photo-1564013799919-ab600027ffc6?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 3,
+        title: "Harborview Studio Suite",
+        subtitle: "Minimalist corner unit, move-in ready",
+        location: "Hamburg",
+        bedrooms: 1,
+        bathrooms: 1,
+        price: 950,
+        status: "Available",
+        image: "https://images.unsplash.com/photo-1522708323590-d24dbb6b0267?auto=format&fit=crop&w=600&q=80"
+      },
+      {
+        id: 4,
+        title: "Rhine Terrace Residence",
+        subtitle: "Contemporary flat with sunlit balcony",
+        location: "Cologne",
+        bedrooms: 3,
+        bathrooms: 2,
+        price: 1800,
+        status: "Available",
+        image: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=600&q=80"
+      }
+    ];
+
+    let bookedIds = new Set();
+
+    const propertyList = document.getElementById("propertyList");
+    const searchForm = document.getElementById("searchForm");
+    const locationFilter = document.getElementById("locationFilter");
+    const bedroomsFilter = document.getElementById("bedroomsFilter");
+    const applicationForm = document.getElementById("applicationForm");
+    const resultsCount = document.getElementById("resultsCount");
+    const summaryNote = document.getElementById("summaryNote");
+
+    function renderProperties(list) {
+      propertyList.innerHTML = "";
+      resultsCount.textContent = `Showing ${list.length} verified ${list.length === 1 ? "property" : "properties"}`;
+
+      if (list.length === 0) {
+        propertyList.innerHTML = `<div class="no-results">No homes match those filters right now. Try selecting a different city or bedroom count.</div>`;
+        updateSummary(list);
+        return;
+      }
+
+      list.forEach((p) => {
+        const isBooked = bookedIds.has(p.id);
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <div class="card-img-wrap">
+            <img src="${p.image}" alt="${p.title} in ${p.location}" />
+            <span class="badge ${isBooked ? "booked" : ""}">
+              ${isBooked ? "Shortlisted" : p.status}
+            </span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${p.title}</div>
+            <div class="card-subtitle">${p.subtitle}</div>
+            <div class="card-meta">
+              <span>${p.bedrooms} Beds</span>
+              <span>${p.bathrooms} Baths</span>
+              <span>${p.location}</span>
+            </div>
+            <div class="card-footer">
+              <div class="price">€${p.price.toLocaleString()} <span>/ mo</span></div>
+              <button class="book-btn ${isBooked ? "selected" : ""}" onclick="toggleBook(${p.id})">
+                ${isBooked ? "✓ Saved" : "Shortlist"}
+              </button>
+            </div>
+          </div>
+        `;
+        propertyList.appendChild(card);
+      });
+
+      updateSummary(list);
+    }
+
+    function toggleBook(id) {
+      if (bookedIds.has(id)) {
+        bookedIds.delete(id);
+      } else {
+        bookedIds.add(id);
+      }
+      filterAndRender();
+    }
+
+    function updateSummary(visibleList) {
+      const hasSelection = bookedIds.size > 0;
+      const activeList = hasSelection
+        ? properties.filter(p => bookedIds.has(p.id))
+        : visibleList;
+
+      summaryNote.textContent = hasSelection
+        ? "Calculated from your shortlisted homes."
+        : "Estimated move-in total for listed homes.";
+
+      const totalRent = activeList.reduce((sum, p) => sum + p.price, 0);
+      const deposit = totalRent;
+      const grandTotal = totalRent + deposit;
+
+      document.getElementById("summaryCount").textContent = activeList.length;
+      document.getElementById("summaryRent").textContent = `€${totalRent.toLocaleString()}`;
+      document.getElementById("summaryDeposit").textContent = `€${deposit.toLocaleString()}`;
+      document.getElementById("summaryTotal").textContent = `€${grandTotal.toLocaleString()}`;
+    }
+
+    function filterAndRender() {
+      const loc = locationFilter.value;
+      const beds = bedroomsFilter.value;
+
+      const filtered = properties.filter((p) => {
+        const matchLoc = loc === "All" || p.location === loc;
+        const matchBeds = beds === "All" || p.bedrooms === Number(beds);
+        return matchLoc && matchBeds;
+      });
+
+      renderProperties(filtered);
+    }
+
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      filterAndRender();
+    });
+
+    applicationForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("name").value.trim();
+      alert(`Application received! Thank you, ${name}. Our leasing team will reach out shortly.`);
+      applicationForm.reset();
+    });
+
+    // Initial render
+    renderProperties(properties);
+  </script>
+</body>
+</html>
